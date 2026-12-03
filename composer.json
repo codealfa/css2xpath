@@ -11,7 +11,7 @@
   ],
   "require": {
     "php": ">=8.1",
-    "codealfa/regextokenizer": "^3.0"
+    "codealfa/regextokenizer": "^3.1"
   },
   "autoload": {
     "psr-4": {

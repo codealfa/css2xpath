@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "377b581636e51fe3b44da02f794fd28e",
+    "content-hash": "192e4e404ffd9998339faa94c0f1dddb",
     "packages": [
         {
             "name": "codealfa/regextokenizer",
-            "version": "3.0.1",
+            "version": "3.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/codealfa/regextokenizer.git",
-                "reference": "505118782899b56c39c5368fd35f305ac826c24d"
+                "reference": "623248d940623678039c1f185cbe3ae3fee60186"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/codealfa/regextokenizer/zipball/505118782899b56c39c5368fd35f305ac826c24d",
-                "reference": "505118782899b56c39c5368fd35f305ac826c24d",
+                "url": "https://api.github.com/repos/codealfa/regextokenizer/zipball/623248d940623678039c1f185cbe3ae3fee60186",
+                "reference": "623248d940623678039c1f185cbe3ae3fee60186",
                 "shasum": ""
             },
             "require": {
@@ -30,7 +30,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-development": "3.0.x-dev"
+                    "dev-development": "3.1.x-dev"
                 }
             },
             "autoload": {
@@ -51,9 +51,9 @@
             "description": "A collection of regex tokens for use with Regex Parsing.",
             "support": {
                 "issues": "https://github.com/codealfa/regextokenizer/issues",
-                "source": "https://github.com/codealfa/regextokenizer/tree/3.0.1"
+                "source": "https://github.com/codealfa/regextokenizer/tree/3.1.0"
             },
-            "time": "2026-09-01T16:01:32+00:00"
+            "time": "2026-12-03T04:15:12+00:00"
         },
         {
             "name": "psr/log",

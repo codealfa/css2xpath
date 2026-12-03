@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [3.1.0] - 2026-12-02
+
+### Fixed
+
+- A selector list is split only at its top-level commas: a comma inside an attribute selector (`[data-x="a,b"]`), a string, an escape (`.a\,b`) or a comment no longer splits it. `[data-x="a,b"]` was converted to `descendant-or-self::*`, which selects every element.
+- A pseudo-class's argument reads strings and escapes whole, so a parenthesis in `:is([title=")"], .x)` no longer ends it.
+
+### Changed
+
+- Requires `codealfa/regextokenizer` `^3.1`; selector lists are split with its `cssSelectorToken()`.
+
 ## [3.0.1] - 2026-09-01
 
 ### Changed
