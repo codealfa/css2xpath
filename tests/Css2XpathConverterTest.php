@@ -227,7 +227,34 @@ class Css2XpathConverterTest extends TestCase
                 . '@class and contains(concat(" ", normalize-space(@class), " "), " uk-navbar-center ")'
                 . ' and not(self::*[not(preceding-sibling::*) and not(following-sibling::*)])'
                 . ']'
-            ]
+            ],
+            // Commas that don't split the selector list: a split there gave `[data-x="a` and `b"]`, and
+            // `descendant-or-self::*`, which selects every element
+            [
+                '[data-x="a,b"], .c',
+                'descendant-or-self::*[@data-x="a,b"]'
+                . '|descendant-or-self::*[@class and contains(concat(" ", normalize-space(@class), " "), " c ")]'
+            ],
+            [
+                '.menu :is(a, [data-x="a,b"])',
+                'descendant-or-self::*[@class and contains(concat(" ", normalize-space(@class), " "), " menu ")]'
+                . '/descendant::*[self::a|self::*[@data-x="a,b"]]'
+            ],
+            [
+                ':is([title=")"], .x) p',
+                'descendant-or-self::*[self::*[@title=")"]|self::*[@class and contains(concat(" ", normalize-space(@class), " "), " x ")]]/descendant::p'
+            ],
+            [
+                '.a\\,b, .c',
+                'descendant-or-self::*[@class and contains(concat(" ", normalize-space(@class), " "), " a,b ")]'
+                . '|descendant-or-self::*[@class and contains(concat(" ", normalize-space(@class), " "), " c ")]'
+            ],
+            [
+                ':is(:not(.a, .b), .c) p, .d',
+                'descendant-or-self::*[self::*[not(self::*[@class and contains(concat(" ", normalize-space(@class), " "), " a ")]|self::*[@class and contains(concat(" ", normalize-space(@class), " "), " b ")])]'
+                . '|self::*[@class and contains(concat(" ", normalize-space(@class), " "), " c ")]]/descendant::p'
+                . '|descendant-or-self::*[@class and contains(concat(" ", normalize-space(@class), " "), " d ")]'
+            ],
         ];
     }
 
